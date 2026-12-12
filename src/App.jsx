@@ -1,55 +1,71 @@
+import { useEffect, useState } from "react";
+// eslint-disable-next-line no-unused-vars
+import { MotionConfig, motion, useScroll, useSpring } from "framer-motion";
 import Header from "./components/Header";
 import Hero from "./components/Hero";
 import About from "./components/About";
+import Experience from "./components/Experience";
 import Projects from "./components/Projects";
 import Skills from "./components/Skills";
-import Experience from "./components/Experience";
 import Education from "./components/Education";
-import TailwindSection from "./components/TailwindSection";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
-import { motion, useScroll, useSpring } from "framer-motion";
 
 export default function App() {
+  const [theme, setTheme] = useState(() => {
+    if (typeof document !== "undefined") {
+      return document.documentElement.classList.contains("dark") ? "dark" : "light";
+    }
+    return "light";
+  });
+
+  useEffect(() => {
+    const root = document.documentElement;
+    if (theme === "dark") {
+      root.classList.add("dark");
+    } else {
+      root.classList.remove("dark");
+    }
+    try {
+      localStorage.setItem("aq-theme", theme);
+    } catch {
+      // Ignore storage errors
+    }
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme((prev) => (prev === "dark" ? "light" : "dark"));
+  };
+
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
-    stiffness: 100,
+    stiffness: 120,
     damping: 30,
-    restDelta: 0.001
+    restDelta: 0.001,
   });
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-800 selection:bg-emerald-500/20 selection:text-emerald-900 relative">
-      <motion.div
-        className="fixed top-0 left-0 right-0 h-1 bg-emerald-600 origin-left z-50 shadow-sm"
-        style={{ scaleX }}
-      />
-      
-      <Header />
-      
-      <main className="relative">
-        <div className="fixed inset-0 overflow-hidden pointer-events-none -z-10">
-          <div className="absolute -top-[10%] -left-[10%] w-[45%] h-[45%] bg-emerald-100/60 blur-[130px] rounded-full" />
-          <div className="absolute top-[25%] -right-[10%] w-[40%] h-[40%] bg-teal-100/50 blur-[140px] rounded-full" />
-          <div className="absolute top-[60%] -left-[5%] w-[40%] h-[40%] bg-sky-100/50 blur-[140px] rounded-full" />
-          <div className="absolute -bottom-[10%] right-[15%] w-[50%] h-[50%] bg-emerald-100/50 blur-[160px] rounded-full" />
-        </div>
+    <MotionConfig reducedMotion="user">
+      <div className="min-h-screen relative">
+        <motion.div
+          className="fixed top-0 left-0 right-0 h-[3px] bg-tealbrand-600 dark:bg-tealbrand-400 origin-left z-50"
+          style={{ scaleX }}
+        />
 
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 space-y-24 pb-24">
+        <Header theme={theme} toggleTheme={toggleTheme} />
+
+        <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <Hero />
           <About />
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16">
-            <Experience />
-            <Education />
-          </div>
-          <Skills />
-          <TailwindSection />
+          <Experience />
           <Projects />
+          <Skills />
+          <Education />
           <Contact />
-        </div>
-      </main>
-      
-      <Footer />
-    </div>
+        </main>
+
+        <Footer />
+      </div>
+    </MotionConfig>
   );
 }

@@ -1,38 +1,45 @@
-import { motion } from "framer-motion";
+import { profileData } from "../data/portfolioData";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="py-12 border-t border-slate-200 bg-white">
-      <div className="container mx-auto px-6">
-        <div className="flex flex-col md:flex-row justify-between items-center gap-8">
-          <div className="space-y-2 text-center md:text-left">
-            <h3 className="text-2xl font-display font-black text-slate-900">
-              AQ<span className="text-emerald-600">.</span>
-            </h3>
-            <p className="text-sm text-slate-500 max-w-sm">
-              Architecting high-performance digital solutions, web applications, and mobile products with clean engineering.
-            </p>
-          </div>
-
-          <div className="flex flex-wrap justify-center gap-8 text-sm font-semibold text-slate-600">
-            <a href="#about" className="hover:text-emerald-600 transition-colors">About</a>
-            <a href="#experience" className="hover:text-emerald-600 transition-colors">Experience</a>
-            <a href="#skills" className="hover:text-emerald-600 transition-colors">Skills</a>
-            <a href="#projects" className="hover:text-emerald-600 transition-colors">Projects</a>
-            <a href="#contact" className="hover:text-emerald-600 transition-colors">Contact</a>
-          </div>
-
-          <div className="text-center md:text-right space-y-1">
-            <p className="text-sm font-medium text-slate-600">
-              © {currentYear} Abdul Qayyum Waseem Khan.
-            </p>
-            <p className="text-[10px] text-slate-400 uppercase tracking-widest font-bold">
-              All Rights Reserved.
-            </p>
-          </div>
+    <footer className="border-t border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-[#0B0F14] py-10 transition-colors duration-300">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+        <div className="text-center sm:text-left space-y-1">
+          <a
+            href="#"
+            className="text-xl font-display font-extrabold text-slate-900 dark:text-white"
+          >
+            {profileData.shortName.slice(0, 2)}
+            <span className="text-tealbrand-600 dark:text-tealbrand-400">.</span>
+          </a>
+          <p className="text-xs text-slate-500 dark:text-slate-400">
+            {profileData.role} · {profileData.location}
+          </p>
         </div>
+
+        <nav className="flex flex-wrap justify-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-400" aria-label="Footer Navigation">
+          <a href="#about" className="hover:text-tealbrand-700 dark:hover:text-tealbrand-400 transition-colors">
+            About
+          </a>
+          <a href="#experience" className="hover:text-tealbrand-700 dark:hover:text-tealbrand-400 transition-colors">
+            Experience
+          </a>
+          <a href="#projects" className="hover:text-tealbrand-700 dark:hover:text-tealbrand-400 transition-colors">
+            Projects
+          </a>
+          <a href="#skills" className="hover:text-tealbrand-700 dark:hover:text-tealbrand-400 transition-colors">
+            Skills
+          </a>
+          <a href="#contact" className="hover:text-tealbrand-700 dark:hover:text-tealbrand-400 transition-colors">
+            Contact
+          </a>
+        </nav>
+
+        <p className="text-xs text-slate-500 dark:text-slate-400 text-center sm:text-right">
+          © {currentYear} {profileData.name}
+        </p>
       </div>
     </footer>
   );

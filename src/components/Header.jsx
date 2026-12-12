@@ -1,116 +1,118 @@
 import { useState, useEffect } from "react";
+// eslint-disable-next-line no-unused-vars
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, Github, Mail } from "lucide-react";
+import { Menu, X, Sun, Moon, Download } from "lucide-react";
+import { profileData } from "../data/portfolioData";
 
 const navLinks = [
   { name: "About", href: "#about" },
   { name: "Experience", href: "#experience" },
-  { name: "Skills", href: "#skills" },
   { name: "Projects", href: "#projects" },
-  { name: "CV", href: "https://drive.google.com/file/d/1JcA7lDjbSwiEMts55zYQa7Rt-PMRwI3k/view?usp=sharing", isExternal: true },
+  { name: "Skills", href: "#skills" },
   { name: "Contact", href: "#contact" },
 ];
 
-export default function Header() {
+export default function Header({ theme, toggleTheme }) {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
-    };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
-        scrolled ? "bg-white/85 backdrop-blur-md py-4 shadow-soft border-b border-slate-200/80" : "bg-transparent py-6"
+        scrolled
+          ? "bg-white/90 dark:bg-[#090D11]/90 backdrop-blur-md py-3.5 border-b border-slate-200/80 dark:border-slate-800/80 shadow-soft"
+          : "bg-transparent py-5"
       }`}
     >
-      <div className="container mx-auto px-6 flex justify-between items-center">
-        <motion.a
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+        <a
           href="#"
-          initial={{ opacity: 0, x: -20 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.5 }}
-          className="text-2xl font-display font-black text-slate-900 tracking-tighter"
+          className="text-xl sm:text-2xl font-display font-extrabold tracking-tight text-slate-900 dark:text-white"
         >
-          AQ<span className="text-emerald-600">.</span>
-        </motion.a>
+          AQ<span className="text-tealbrand-600 dark:text-tealbrand-400">.</span>
+        </a>
 
-        {/* Desktop Nav */}
-        <nav className="hidden md:flex items-center space-x-8">
-          {navLinks.map((link, i) => (
-            <motion.a
+        {/* Desktop Navigation */}
+        <nav className="hidden md:flex items-center gap-7" aria-label="Primary Navigation">
+          {navLinks.map((link) => (
+            <a
               key={link.name}
               href={link.href}
-              target={link.isExternal ? "_blank" : undefined}
-              rel={link.isExternal ? "noopener noreferrer" : undefined}
-              initial={{ opacity: 0, y: -10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: i * 0.1 }}
-              className="text-sm font-semibold text-slate-600 hover:text-emerald-600 transition-colors relative group py-1"
+              className="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-tealbrand-700 dark:hover:text-tealbrand-400 transition-colors"
             >
               {link.name}
-              {!link.isExternal && <span className="absolute -bottom-0.5 left-0 w-0 h-0.5 bg-emerald-600 rounded-full transition-all duration-300 group-hover:w-full" />}
-            </motion.a>
-          ))}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.5, delay: 0.5 }}
-          >
-            <a
-              href="#contact"
-              className="px-5 py-2.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold transition-all shadow-sm hover:shadow-lg hover:shadow-emerald-600/25"
-            >
-              Let's Talk
             </a>
-          </motion.div>
+          ))}
         </nav>
 
-        {/* Mobile Toggle */}
-        <div className="md:hidden flex items-center">
-          <button 
-            onClick={() => setIsOpen(!isOpen)} 
-            className="text-slate-800 p-2 rounded-xl bg-white/80 border border-slate-200 shadow-sm"
-            aria-label="Toggle Navigation Menu"
+        <div className="flex items-center gap-2.5">
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+            className="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111820] text-slate-700 dark:text-slate-200 hover:border-tealbrand-500/60 dark:hover:border-tealbrand-400/60 transition-colors"
           >
-            {isOpen ? <X size={24} /> : <Menu size={24} />}
+            {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
+          </button>
+
+          <a
+            href={profileData.cvUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-tealbrand-700 hover:bg-tealbrand-800 dark:bg-tealbrand-500 dark:hover:bg-tealbrand-400 text-white dark:text-slate-950 text-sm font-semibold transition-colors"
+          >
+            <Download size={15} />
+            <span>Download CV</span>
+          </a>
+
+          <button
+            type="button"
+            onClick={() => setIsOpen((prev) => !prev)}
+            className="md:hidden p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111820] text-slate-700 dark:text-slate-200"
+            aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={isOpen}
+          >
+            {isOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
         </div>
       </div>
 
-      {/* Mobile Menu */}
+      {/* Mobile Navigation Drawer */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            className="md:hidden bg-white/95 backdrop-blur-xl border-b border-slate-200 shadow-soft-xl overflow-hidden"
+            transition={{ duration: 0.2 }}
+            className="md:hidden overflow-hidden bg-white/95 dark:bg-[#0D1319]/95 backdrop-blur-xl border-b border-slate-200 dark:border-slate-800"
           >
-            <div className="flex flex-col space-y-4 px-6 py-8">
+            <div className="px-4 py-6 space-y-3">
               {navLinks.map((link) => (
                 <a
                   key={link.name}
                   href={link.href}
-                  target={link.isExternal ? "_blank" : undefined}
-                  rel={link.isExternal ? "noopener noreferrer" : undefined}
                   onClick={() => setIsOpen(false)}
-                  className="text-lg font-semibold text-slate-700 hover:text-emerald-600 transition-colors"
+                  className="block py-2 text-base font-medium text-slate-700 dark:text-slate-200 hover:text-tealbrand-700 dark:hover:text-tealbrand-400"
                 >
                   {link.name}
                 </a>
               ))}
               <a
-                href="#contact"
+                href={profileData.cvUrl}
+                target="_blank"
+                rel="noopener noreferrer"
                 onClick={() => setIsOpen(false)}
-                className="w-full text-center px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold shadow-sm transition-all"
+                className="mt-2 w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-tealbrand-700 dark:bg-tealbrand-500 text-white dark:text-slate-950 font-semibold"
               >
-                Let's Talk
+                <Download size={16} />
+                <span>Download CV</span>
               </a>
             </div>
           </motion.div>

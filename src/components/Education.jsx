@@ -1,66 +1,80 @@
+// eslint-disable-next-line no-unused-vars
 import { motion } from "framer-motion";
-import { GraduationCap, Calendar } from "lucide-react";
-
-const education = [
-  {
-    title: "BS Computer Science",
-    institution: "Lahore Leads University",
-    period: "2022 - 2026",
-    description: "Specialized in Software Engineering and Web Technologies.",
-  },
-  {
-    title: "Intermediate (ICS)",
-    institution: "Govt Khawaja Raffique Shaheed College Walton Road Lahore",
-    period: "2018 - 2020",
-    description: "Focus on Computer Science and Mathematics.",
-  },
-  {
-    title: "Matric (Computer Science)",
-    institution: "Govt Model High School Kahna Nau Lahore",
-    period: "2016 - 2018",
-    description: "Foundational computer science education.",
-  },
-];
+import { GraduationCap, Languages } from "lucide-react";
+import { educationData, languagesData } from "../data/portfolioData";
 
 export default function Education() {
   return (
-    <section id="education" className="space-y-8">
-      <div className="space-y-3">
-        <h2 className="text-3xl lg:text-4xl font-black text-slate-900 flex items-center gap-3">
-          <div className="p-2.5 rounded-2xl bg-emerald-50 text-emerald-600 border border-emerald-200">
-            <GraduationCap size={24} />
+    <section id="education" className="py-16 lg:py-20 border-t border-slate-200/70 dark:border-slate-800/70">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
+        {/* Education */}
+        <div className="lg:col-span-8 space-y-6">
+          <div className="space-y-2">
+            <span className="section-eyebrow">
+              <GraduationCap size={14} /> Academic Background
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-display font-extrabold text-slate-900 dark:text-white">
+              Education
+            </h2>
           </div>
-          Education
-        </h2>
-        <div className="h-1 w-20 bg-emerald-500 rounded-full" />
-      </div>
 
-      <div className="space-y-6">
-        {education.map((item, i) => (
-          <motion.div
-            key={i}
-            initial={{ opacity: 0, x: 20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: i * 0.1 }}
-            className="group bg-white p-6 lg:p-8 rounded-3xl border border-slate-200/80 shadow-soft hover:shadow-soft-lg transition-all border-l-4 border-l-teal-500"
-          >
-            <div className="space-y-2">
-              <div className="flex items-center gap-2 text-emerald-700 text-xs font-bold uppercase tracking-wider bg-emerald-50 px-3 py-1 rounded-full w-fit border border-emerald-200">
-                <Calendar size={13} className="text-emerald-600" /> {item.period}
-              </div>
-              <h3 className="text-xl font-bold text-slate-900 group-hover:text-emerald-600 transition-colors">
-                {item.title}
-              </h3>
-              <p className="text-slate-600 font-medium">
-                {item.institution}
-              </p>
-              <p className="text-sm text-slate-500 mt-1 leading-relaxed">
-                {item.description}
-              </p>
-            </div>
-          </motion.div>
-        ))}
+          <div className="space-y-4">
+            {educationData.map((edu, idx) => (
+              <motion.div
+                key={edu.degree}
+                initial={{ opacity: 0, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.35, delay: idx * 0.05 }}
+                className="surface-card rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2"
+              >
+                <div>
+                  <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
+                    {edu.degree}
+                  </h3>
+                  <p className="text-sm text-slate-600 dark:text-slate-400">
+                    {edu.institution}
+                  </p>
+                </div>
+                <span className="font-mono text-xs font-medium px-3 py-1 rounded-lg bg-tealbrand-50 dark:bg-tealbrand-950/60 text-tealbrand-800 dark:text-tealbrand-300 border border-tealbrand-200/80 dark:border-tealbrand-800/60 w-fit shrink-0">
+                  {edu.period}
+                </span>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+
+        {/* Languages */}
+        <div className="lg:col-span-4 space-y-6">
+          <div className="space-y-2">
+            <span className="section-eyebrow">
+              <Languages size={14} /> Communication
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-display font-extrabold text-slate-900 dark:text-white">
+              Languages
+            </h2>
+          </div>
+
+          <div className="space-y-4">
+            {languagesData.map((lang, idx) => (
+              <motion.div
+                key={lang.name}
+                initial={{ opacity: 0, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.35, delay: idx * 0.05 }}
+                className="surface-card rounded-2xl p-5 sm:p-6 space-y-1"
+              >
+                <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
+                  {lang.name}
+                </h3>
+                <p className="text-sm text-tealbrand-700 dark:text-tealbrand-400 font-medium">
+                  {lang.level}
+                </p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );

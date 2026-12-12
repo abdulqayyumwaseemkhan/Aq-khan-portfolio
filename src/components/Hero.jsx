@@ -1,114 +1,100 @@
+// eslint-disable-next-line no-unused-vars
 import { motion } from "framer-motion";
-import { Github, Mail, Linkedin, ArrowRight, Download } from "lucide-react";
-import profilePic from "../assets/profile.png";
+import { ArrowDownRight, Download, Github, Linkedin, Mail, MapPin } from "lucide-react";
+import { profileData } from "../data/portfolioData";
 
 export default function Hero() {
-  const linkedinUrl = "https://www.linkedin.com/in/abdul-qayyum-waseem-khan-027663335?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app";
-
   return (
-    <section className="relative pt-32 lg:pt-44 pb-12 overflow-hidden">
-      <div className="flex flex-col lg:flex-row items-center justify-between gap-12 lg:gap-16">
+    <section className="pt-28 sm:pt-36 pb-16 lg:pb-24">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
-          className="flex-1 text-center lg:text-left space-y-8"
+          transition={{ duration: 0.5, ease: "easeOut" }}
+          className="lg:col-span-7 space-y-6 text-center lg:text-left"
         >
-          <div className="space-y-4">
-            <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.2 }}
-              className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-emerald-200 bg-emerald-50 text-emerald-700 text-sm font-semibold tracking-wide shadow-xs"
-            >
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-              Available for new projects
-            </motion.div>
-            <h1 className="text-5xl lg:text-7xl xl:text-8xl font-black text-slate-900 leading-[1.1] tracking-tight">
-              Abdul Qayyum <br />
-              <span className="text-gradient">Waseem Khan</span>
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-tealbrand-50 dark:bg-tealbrand-950/60 border border-tealbrand-200 dark:border-tealbrand-800/70 text-tealbrand-800 dark:text-tealbrand-300 text-xs font-mono font-medium">
+            <MapPin size={13} />
+            <span>{profileData.location}</span>
+          </div>
+
+          <div className="space-y-3">
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-display font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.08]">
+              {profileData.name}
             </h1>
-            <p className="text-xl lg:text-2xl text-slate-700 max-w-2xl font-medium leading-relaxed">
-              Frontend Developer <span className="text-emerald-500 font-bold">|</span> MERN Stack Developer <br className="hidden sm:inline" /> 
-              React Native Developer
-            </p>
-            <p className="text-lg text-slate-600 max-w-xl leading-relaxed">
-              Professional developer, mentor, and IT manager dedicated to building high-performance web applications, scalable e-commerce systems, and cross-platform mobile solutions.
+            <p className="text-lg sm:text-xl font-semibold text-tealbrand-700 dark:text-tealbrand-400">
+              {profileData.role}{" "}
+              <span className="text-slate-400 dark:text-slate-600 font-normal">|</span>{" "}
+              <span className="text-slate-700 dark:text-slate-300 font-medium">
+                {profileData.subRole}
+              </span>
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4">
-            <motion.a
-              href="https://wa.me/923213994490"
-              target="_blank"
-              whileHover={{ scale: 1.03 }}
-              whileTap={{ scale: 0.97 }}
-              className="px-8 py-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold flex items-center gap-2 group transition-all shadow-soft-lg hover:shadow-emerald-600/30"
+          <p className="text-base sm:text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+            {profileData.heroLine}
+          </p>
+
+          <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2">
+            <a
+              href="#projects"
+              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-tealbrand-700 hover:bg-tealbrand-800 dark:bg-tealbrand-500 dark:hover:bg-tealbrand-400 text-white dark:text-slate-950 font-semibold text-sm sm:text-base transition-colors shadow-soft"
             >
-              Let's Connect
-              <ArrowRight className="group-hover:translate-x-1 transition-transform" />
-            </motion.a>
-            <motion.a
-              href="https://drive.google.com/file/d/1JcA7lDjbSwiEMts55zYQa7Rt-PMRwI3k/view?usp=sharing"
+              <span>View Projects</span>
+              <ArrowDownRight size={18} />
+            </a>
+            <a
+              href={profileData.cvUrl}
               target="_blank"
               rel="noopener noreferrer"
-              whileHover={{ scale: 1.03 }}
-              whileTap={{ scale: 0.97 }}
-              className="px-8 py-4 rounded-2xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-800 font-bold flex items-center gap-2 transition-all shadow-soft"
+              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white dark:bg-[#111820] border border-slate-200 dark:border-slate-800 hover:border-tealbrand-500/60 dark:hover:border-tealbrand-400/60 text-slate-800 dark:text-slate-100 font-semibold text-sm sm:text-base transition-colors"
             >
-              Download CV
-              <Download size={20} className="text-emerald-600" />
-            </motion.a>
+              <Download size={17} className="text-tealbrand-700 dark:text-tealbrand-400" />
+              <span>Download CV</span>
+            </a>
+            <a
+              href="#contact"
+              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl border border-transparent hover:border-slate-200 dark:hover:border-slate-800 text-slate-700 dark:text-slate-300 hover:text-tealbrand-700 dark:hover:text-tealbrand-400 font-semibold text-sm sm:text-base transition-colors"
+            >
+              <span>Contact Me</span>
+            </a>
           </div>
 
-          <div className="flex items-center justify-center lg:justify-start gap-4 pt-2">
+          <div className="flex items-center justify-center lg:justify-start gap-3 pt-2">
             {[
-              { icon: <Github size={20} />, href: "https://github.com", label: "GitHub" },
-              { icon: <Mail size={20} />, href: "mailto:abdulqayyumwaseemkhan@gmail.com", label: "Email" },
-              { icon: <Linkedin size={20} />, href: linkedinUrl, label: "LinkedIn" },
-            ].map((social, i) => (
-              <motion.a
-                key={i}
-                href={social.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                whileHover={{ y: -3, scale: 1.08 }}
-                className="w-12 h-12 rounded-2xl bg-white hover:bg-emerald-50 border border-slate-200 hover:border-emerald-300 text-slate-600 hover:text-emerald-600 flex items-center justify-center transition-all shadow-soft"
-                aria-label={social.label}
+              { icon: <Github size={18} />, href: profileData.githubUrl, label: "GitHub" },
+              { icon: <Linkedin size={18} />, href: profileData.linkedinUrl, label: "LinkedIn" },
+              { icon: <Mail size={18} />, href: `mailto:${profileData.email}`, label: "Email" },
+            ].map((item) => (
+              <a
+                key={item.label}
+                href={item.href}
+                target={item.href.startsWith("http") ? "_blank" : undefined}
+                rel={item.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                aria-label={item.label}
+                className="w-10 h-10 rounded-xl surface-card flex items-center justify-center text-slate-600 dark:text-slate-300 hover:text-tealbrand-700 dark:hover:text-tealbrand-400 hover:border-tealbrand-500/50 transition-colors"
               >
-                {social.icon}
-              </motion.a>
+                {item.icon}
+              </a>
             ))}
           </div>
         </motion.div>
 
         <motion.div
-          initial={{ opacity: 0, scale: 0.85 }}
+          initial={{ opacity: 0, scale: 0.96 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1, ease: "easeOut" }}
-          className="relative w-72 h-72 lg:w-[450px] lg:h-[450px]"
+          transition={{ duration: 0.5, delay: 0.1, ease: "easeOut" }}
+          className="lg:col-span-5 flex justify-center lg:justify-end"
         >
-          {/* Animated Background Ring */}
-          <div className="absolute inset-0 rounded-full border-2 border-dashed border-emerald-500/30 animate-spin-slow" />
-          
-          {/* Experience Badge */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.5, rotate: -15 }}
-            animate={{ opacity: 1, scale: 1, rotate: 0 }}
-            transition={{ delay: 0.8, type: "spring", stiffness: 90 }}
-            className="absolute -right-2 bottom-4 lg:-right-4 lg:bottom-8 z-20 bg-white/95 backdrop-blur-xl rounded-3xl w-28 h-28 lg:w-36 lg:h-36 flex flex-col items-center justify-center shadow-soft-2xl border border-slate-200 hover:border-emerald-400 hover:scale-105 transition-all duration-300 group/badge"
-          >
-            <span className="text-3xl lg:text-4xl font-black text-slate-900 leading-none group-hover/badge:text-emerald-600 transition-colors">4+</span>
-            <span className="text-[10px] lg:text-xs text-slate-500 font-bold uppercase tracking-widest mt-1">Years</span>
-            <span className="text-[10px] lg:text-xs text-emerald-600 font-black uppercase tracking-widest">Exp.</span>
-          </motion.div>
-
-          <div className="w-full h-full rounded-full bg-gradient-to-b from-white to-slate-100 border-8 border-white shadow-soft-2xl overflow-hidden relative group">
-            <img 
-              src={profilePic} 
-              alt="Abdul Qayyum Waseem Khan"
-              className="w-full h-full object-cover grayscale-[30%] group-hover:grayscale-0 transition-all duration-700 scale-105 group-hover:scale-100"
-            />
+          <div className="relative w-64 h-64 sm:w-80 sm:h-80 lg:w-[360px] lg:h-[360px]">
+            <div className="absolute -inset-3 rounded-[2.25rem] bg-gradient-to-br from-tealbrand-500/20 via-transparent to-tealbrand-700/15 dark:from-tealbrand-400/20 dark:to-tealbrand-600/10 blur-xl" />
+            <div className="relative w-full h-full rounded-[2rem] overflow-hidden surface-card p-2">
+              <img
+                src={profileData.profileImage}
+                alt={profileData.name}
+                className="w-full h-full object-cover rounded-[1.5rem]"
+              />
+            </div>
           </div>
         </motion.div>
       </div>

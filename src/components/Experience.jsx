@@ -1,81 +1,62 @@
+// eslint-disable-next-line no-unused-vars
 import { motion } from "framer-motion";
-import { Briefcase, Calendar, Users } from "lucide-react";
-
-const experience = [
-  {
-    role: "Frontend Development Mentor",
-    company: "Banoqabil Lahore",
-    period: "2024 - Present",
-    description: "Teaching HTML, CSS, JavaScript, and React JS. Training students on real-world projects while helping them build professional portfolios and freelancing skills.",
-    type: "Mentorship",
-  },
-  {
-    role: "Web & IT Manager",
-    company: "Mohammadan Group of Institutes",
-    period: "2023 - Present",
-    description: "Managing complete web and IT infrastructure. Developing and maintaining websites and systems while handling IT operations and technical management.",
-    type: "Management",
-  },
-  {
-    role: "Independent MERN Stack & React Native Developer",
-    company: "Self-Employed",
-    period: "2022 - Present",
-    description: "Building full-stack web applications using MongoDB, Express, React, and Node.js. Developing cross-platform mobile apps using React Native for real-world and personal projects.",
-    type: "Development",
-  },
-];
+import { Briefcase, Calendar } from "lucide-react";
+import { experienceData } from "../data/portfolioData";
 
 export default function Experience() {
   return (
-    <section id="experience" className="space-y-8">
-      <div className="space-y-3">
-        <h2 className="text-3xl lg:text-4xl font-black text-slate-900 flex items-center gap-3">
-          <div className="p-2.5 rounded-2xl bg-emerald-50 text-emerald-600 border border-emerald-200">
-            <Briefcase size={24} />
-          </div>
+    <section id="experience" className="py-16 lg:py-20 border-t border-slate-200/70 dark:border-slate-800/70">
+      <div className="space-y-3 mb-10">
+        <span className="section-eyebrow">
+          <Briefcase size={14} /> Career
+        </span>
+        <h2 className="text-3xl sm:text-4xl font-display font-extrabold text-slate-900 dark:text-white">
           Experience
         </h2>
-        <div className="h-1 w-20 bg-emerald-500 rounded-full" />
       </div>
 
-      <div className="space-y-6">
-        {experience.map((item, i) => (
+      <div className="relative pl-6 sm:pl-8 border-l-2 border-slate-200 dark:border-slate-800 space-y-8">
+        {experienceData.map((item, idx) => (
           <motion.div
-            key={i}
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: i * 0.1 }}
-            className="group bg-white p-6 lg:p-8 rounded-3xl border border-slate-200/80 shadow-soft hover:shadow-soft-lg transition-all border-l-4 border-l-emerald-500"
+            key={`${item.company}-${item.period}`}
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.4, delay: idx * 0.05 }}
+            className="relative"
           >
-            <div className="space-y-3">
-              <div className="flex flex-wrap justify-between items-start gap-2">
+            {/* Timeline Node */}
+            <span
+              aria-hidden="true"
+              className="absolute -left-[31px] sm:-left-[39px] top-6 w-3.5 h-3.5 rounded-full bg-tealbrand-600 dark:bg-tealbrand-400 ring-4 ring-[#F8FAFC] dark:ring-[#090D11]"
+            />
+
+            <div className="surface-card rounded-2xl p-6 sm:p-7 hover:border-tealbrand-500/40 dark:hover:border-tealbrand-400/40">
+              <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 mb-4">
                 <div>
-                  <h3 className="text-xl font-bold text-slate-900 group-hover:text-emerald-600 transition-colors">
+                  <h3 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">
                     {item.role}
                   </h3>
-                  <p className="text-slate-600 font-medium">
+                  <p className="text-sm sm:text-base font-medium text-tealbrand-700 dark:text-tealbrand-400">
                     {item.company}
+                    {item.location ? ` · ${item.location}` : ""}
                   </p>
                 </div>
-                <div className="px-3.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold uppercase tracking-wider">
-                  {item.type}
-                </div>
+
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 font-mono text-xs font-medium w-fit shrink-0">
+                  <Calendar size={12} className="text-tealbrand-700 dark:text-tealbrand-400" />
+                  {item.period}
+                </span>
               </div>
-              
-              <div className="flex items-center gap-2 text-slate-500 text-sm font-medium">
-                <Calendar size={14} className="text-emerald-600" /> {item.period}
-              </div>
-              
-              <p className="text-slate-600 leading-relaxed text-sm lg:text-base">
-                {item.description}
-              </p>
-              
-              {item.role.includes("Mentor") && (
-                <div className="flex items-center gap-2 text-emerald-700 text-xs font-bold bg-emerald-50/80 px-3 py-2 rounded-xl border border-emerald-100 w-fit">
-                  <Users size={15} /> Impacting the next generation of developers
-                </div>
-              )}
+
+              <ul className="space-y-2 text-sm sm:text-base text-slate-600 dark:text-slate-400">
+                {item.highlights.map((bullet) => (
+                  <li key={bullet} className="flex items-start gap-2.5 leading-relaxed">
+                    <span className="mt-2 w-1.5 h-1.5 rounded-full bg-tealbrand-600 dark:bg-tealbrand-400 shrink-0" />
+                    <span>{bullet}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
           </motion.div>
         ))}

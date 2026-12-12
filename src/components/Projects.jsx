@@ -1,305 +1,250 @@
 import { useState } from "react";
 // eslint-disable-next-line no-unused-vars
-import { motion, AnimatePresence } from "framer-motion";
-import { ExternalLink, Github, ArrowUpRight, Sparkles, Globe, Clock, CheckCircle2 } from "lucide-react";
+import { motion } from "framer-motion";
+import { ArrowUpRight, FolderGit2, Layers, Smartphone } from "lucide-react";
+import { featuredProjects, otherProjects, profileData } from "../data/portfolioData";
 
-import cvbuilderImg from "../assets/cvbuilder.png";
-import wellgrowImg from "../assets/wellgrow.png";
-import mustaqeemfarmsImg from "../assets/mustaqeemfarms.png";
-import styleendImg from "../assets/styleend.png";
-import livestockImg from "../assets/livestock.png";
-import mccollegeImg from "../assets/mccollege.png";
-import msschoolImg from "../assets/msschool.png";
-import fixonicImg from "../assets/fixonic.png";
-import zarqImg from "../assets/zarq.png";
-import meemImg from "../assets/meem.png";
-import kissanpartsImg from "../assets/kissanparts.png";
-
-const categories = ["All", "Live Domains", "E-Commerce", "MERN Stack", "Mobile Apps", "Portals"];
-
-const projects = [
-  {
-    title: "Doodiya",
-    category: "Mobile Apps",
-    url: "https://play.google.com/store/search?q=doodiya",
-    isApp: true,
-    isLiveApp: true,
-    tags: ["Live on Play Store", "React Native", "Mobile App", "Management System"],
-    desc: "A proper milkman management system mobile application, currently live on the Google Play Store. It facilitates daily milk delivery records, billing, and customer management.",
-    image: livestockImg,
-  },
-  {
-    title: "CreateXcore.com — ATS CV & Resume Builder",
-    category: "MERN Stack",
-    url: "https://createxcore.com",
-    isLiveDomain: true,
-    featured: true,
-    tags: ["Live Domain", "CV & Resume Builder", "ATS Friendly", "React JS"],
-    desc: "A professional, ATS-compliant online CV & Resume Builder platform deployed on CreateXcore.com. Features interactive templates, real-time editing, section customization, and instant career-ready exports.",
-    image: cvbuilderImg,
-  },
-  {
-    title: "MustaqeemFarms.com",
-    category: "E-Commerce",
-    url: "https://mustaqeemfarms.com",
-    isLiveDomain: true,
-    featured: true,
-    tags: ["Live Domain", "AgriTech", "Dairy & Livestock", "Organic Store"],
-    desc: "Official digital platform and e-commerce portal for Mustaqeem Farms, featuring pure organic dairy products, cattle livestock breeding records, and direct farm-to-table delivery management.",
-    image: mustaqeemfarmsImg,
-  },
-  {
-    title: "Style End — Purses & Handbags",
-    category: "E-Commerce",
-    url: "#",
-    inDevelopment: true,
-    tags: ["In Development", "Fashion E-Commerce", "Purses & Handbags", "React JS"],
-    desc: "A luxury e-commerce web boutique for designer women's purses, handbags, and accessories. Currently in active development featuring interactive product showcases, wishlist, and cart checkout.",
-    image: styleendImg,
-  },
-  {
-    title: "Livestock Management Mobile App",
-    category: "Mobile Apps",
-    url: "#",
-    isApp: true,
-    inDevelopment: true,
-    tags: ["In Development", "React Native", "AgriTech", "Mobile App"],
-    desc: "A specialized cross-platform mobile application for livestock farmers to manage cattle health records, breeding cycles, milk yields, and farm operations with offline-first capabilities. Currently in active development.",
-    image: livestockImg,
-  },
-  {
-    title: "Zarq Online",
-    category: "E-Commerce",
-    url: "https://zarq1.vercel.app",
-    tags: ["Product Brand", "React JS", "E-Commerce"],
-    desc: "A premium online product brand offering optimized digital solutions and goods. Built with high-speed performance and interactive UI.",
-    image: zarqImg,
-  },
-  {
-    title: "Meem Jewel Style",
-    category: "E-Commerce",
-    url: "https://meem-jewel-style.vercel.app",
-    tags: ["E-Commerce", "Jewellery Store", "Luxury UI"],
-    desc: "A premium e-commerce platform for high-end jewellery, featuring a minimal aesthetic, product showcases, and seamless user experience.",
-    image: meemImg,
-  },
-  {
-    title: "Fixonic",
-    category: "MERN Stack",
-    url: "https://fixonic.vercel.app",
-    tags: ["React JS", "Modern UI", "Service Platform"],
-    desc: "A clean and modern professional service website showcasing premium design standards and high-performance React implementation.",
-    image: fixonicImg,
-  },
-  {
-    title: "MCC College Website",
-    category: "Portals",
-    url: "https://mccollege.vercel.app",
-    tags: ["Education", "MERN Stack", "Portal"],
-    desc: "A full-scale educational management platform handling student results, admissions, and course management with a seamless user experience.",
-    image: mccollegeImg,
-  },
-  {
-    title: "Mohammadan School System",
-    category: "Portals",
-    url: "https://mohammadan-school.vercel.app",
-    tags: ["React", "School Portal", "Management"],
-    desc: "A comprehensive web portal for the Mohammadan School System, focusing on efficient administration and user-friendly communication interfaces.",
-    image: msschoolImg,
-  },
-  {
-    title: "KissanParts.pk",
-    category: "E-Commerce",
-    url: "#",
-    inDevelopment: true,
-    tags: ["In Development", "Agri E-Commerce", "React JS", "Spare Parts"],
-    desc: "A robust e-commerce platform for agricultural machinery, tractors, and spare parts with catalog search and order placement. Currently in active development.",
-    image: kissanpartsImg,
-  },
-];
+const FILTERS = ["All", "Web", "Mobile", "In Progress"];
 
 export default function Projects() {
   const [activeFilter, setActiveFilter] = useState("All");
 
-  const filteredProjects = activeFilter === "All" 
-    ? projects 
-    : activeFilter === "Live Domains"
-      ? projects.filter(p => p.isLiveDomain)
-      : projects.filter(p => p.category === activeFilter || p.tags.some(t => t.toLowerCase().includes(activeFilter.toLowerCase())));
+  const filteredProjects =
+    activeFilter === "All"
+      ? otherProjects
+      : otherProjects.filter((project) => project.filterTypes.includes(activeFilter));
 
   return (
-    <section id="projects" className="py-12 space-y-12">
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-        <div className="space-y-4">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold uppercase tracking-wider shadow-xs">
-            <Sparkles size={14} /> Proven Track Record & Live Deployments
+    <section id="projects" className="py-16 lg:py-20 border-t border-slate-200/70 dark:border-slate-800/70 space-y-16">
+      {/* Featured Projects */}
+      <div className="space-y-8">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div className="space-y-2">
+            <span className="section-eyebrow">
+              <Layers size={14} /> Selected Work
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-display font-extrabold text-slate-900 dark:text-white">
+              Featured Projects
+            </h2>
           </div>
-          <h2 className="text-4xl lg:text-5xl font-black text-slate-900">
-            Featured <span className="text-gradient">Projects</span>
-          </h2>
-          <p className="text-slate-600 max-w-xl text-lg">
-            Production-grade platforms, live client domains, e-commerce stores, and active developments built with precision.
-          </p>
-        </div>
-        <motion.a
-          href="https://github.com"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex items-center gap-2 text-emerald-700 font-bold hover:text-emerald-800 transition-colors group"
-        >
-          View All on GitHub <ArrowUpRight className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform text-emerald-600" />
-        </motion.a>
-      </div>
 
-      {/* Category Filters */}
-      <div className="flex flex-wrap gap-2.5 pt-2">
-        {categories.map((cat) => (
-          <button
-            key={cat}
-            onClick={() => setActiveFilter(cat)}
-            className={`px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-1.5 ${
-              activeFilter === cat
-                ? "bg-emerald-600 text-white shadow-soft-lg shadow-emerald-600/20"
-                : "bg-white text-slate-600 hover:text-slate-900 border border-slate-200 shadow-soft"
-            }`}
+          <a
+            href={profileData.githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-tealbrand-700 dark:text-tealbrand-400 hover:underline w-fit"
           >
-            {cat === "Live Domains" && <Globe size={13} className={activeFilter === cat ? "text-white" : "text-emerald-600"} />}
-            {cat}
-          </button>
-        ))}
-      </div>
+            <span>GitHub Profile</span>
+            <ArrowUpRight size={16} />
+          </a>
+        </div>
 
-      {/* Projects List */}
-      <div className="grid grid-cols-1 gap-10">
-        <AnimatePresence mode="popLayout">
-          {filteredProjects.map((project, i) => (
-            <motion.div
-              layout
-              key={project.title}
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.95 }}
-              transition={{ duration: 0.4, delay: i * 0.05 }}
-              className={`group relative bg-white rounded-[2.5rem] overflow-hidden transition-all flex flex-col lg:flex-row shadow-soft-lg hover:shadow-soft-2xl ${
-                project.isLiveDomain 
-                  ? "border-2 border-emerald-500/40 hover:border-emerald-500" 
-                  : "border border-slate-200/90 hover:border-emerald-400/80"
-              }`}
+        <div className="space-y-6">
+          {featuredProjects.map((project, idx) => (
+            <motion.article
+              key={project.id}
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.45, delay: idx * 0.06 }}
+              className="surface-card rounded-3xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 hover:border-tealbrand-500/50 dark:hover:border-tealbrand-400/40 group"
             >
-              {/* Wide Screenshot Area */}
-              <div className="lg:w-3/5 aspect-video overflow-hidden relative bg-slate-100">
-                <img 
-                  src={project.image} 
+              {/* Visual Preview */}
+              <div
+                className={`lg:col-span-5 relative min-h-[220px] sm:min-h-[260px] overflow-hidden ${
+                  project.isLogo
+                    ? "bg-gradient-to-br from-tealbrand-50 via-white to-slate-100 dark:from-[#0E1A1F] dark:via-[#111820] dark:to-[#0C1218] flex items-center justify-center p-8"
+                    : "bg-slate-100 dark:bg-slate-900"
+                }`}
+              >
+                <img
+                  src={project.image}
                   alt={project.title}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                  loading="lazy"
+                  className={
+                    project.isLogo
+                      ? "max-h-44 w-auto object-contain transition-transform duration-500 group-hover:scale-105"
+                      : "w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                  }
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-900/40 via-transparent to-transparent lg:hidden" />
-                <div className="absolute inset-0 bg-emerald-600/0 group-hover:bg-emerald-600/5 transition-colors duration-300" />
-                
-                {/* Live Domain Badge */}
-                {project.isLiveDomain && (
-                  <div className="absolute top-5 left-5 px-3.5 py-1.5 rounded-full bg-emerald-600 text-white text-[11px] font-bold uppercase tracking-wider shadow-md flex items-center gap-1.5 backdrop-blur-md">
-                    <span className="w-2 h-2 rounded-full bg-white animate-ping" />
-                    <Globe size={13} /> Live Custom Domain
-                  </div>
-                )}
-
-                {/* In Development Badge */}
-                {project.inDevelopment && (
-                  <div className="absolute top-5 left-5 px-3.5 py-1.5 rounded-full bg-amber-500 text-white text-[11px] font-bold uppercase tracking-wider shadow-md flex items-center gap-1.5 backdrop-blur-md">
-                    <Clock size={13} /> Currently In Development
-                  </div>
-                )}
-
-                {project.isApp && (
-                  <div className="absolute top-5 right-5 px-3.5 py-1.5 rounded-full bg-slate-900/90 backdrop-blur-md text-cyan-300 text-[10px] font-black uppercase tracking-wider">
-                    Mobile App
-                  </div>
-                )}
-
-                {/* Live App Badge */}
-                {project.isLiveApp && (
-                  <div className="absolute top-5 left-5 px-3.5 py-1.5 rounded-full bg-blue-600 text-white text-[11px] font-bold uppercase tracking-wider shadow-md flex items-center gap-1.5 backdrop-blur-md">
-                    <span className="w-2 h-2 rounded-full bg-white animate-ping" />
-                    Live on Play Store
-                  </div>
-                )}
               </div>
 
-              {/* Content Area */}
-              <div className="lg:w-2/5 p-8 lg:p-10 space-y-6 flex flex-col justify-center bg-white">
-                <div className="flex flex-wrap gap-2">
-                  {project.tags.map(tag => {
-                    const isLive = tag === "Live Domain";
-                    const isDev = tag === "In Development";
-                    return (
-                      <span 
-                        key={tag} 
-                        className={`text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full border ${
-                          isLive 
-                            ? "bg-emerald-500/10 text-emerald-700 border-emerald-300" 
-                            : isDev 
-                              ? "bg-amber-50 text-amber-700 border-amber-200" 
-                              : "text-emerald-700 bg-emerald-50 border-emerald-200/70"
-                        }`}
+              {/* Details */}
+              <div className="lg:col-span-7 p-6 sm:p-8 lg:p-10 flex flex-col justify-between gap-6">
+                <div className="space-y-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="font-mono text-xs font-semibold uppercase tracking-wider text-tealbrand-700 dark:text-tealbrand-400">
+                      {project.stackLabel}
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-tealbrand-50 dark:bg-tealbrand-950/70 text-tealbrand-800 dark:text-tealbrand-300 border border-tealbrand-200/80 dark:border-tealbrand-800/60">
+                      <span className="w-1.5 h-1.5 rounded-full bg-tealbrand-600 dark:bg-tealbrand-400" />
+                      {project.status}
+                    </span>
+                  </div>
+
+                  <h3 className="text-2xl sm:text-3xl font-display font-extrabold text-slate-900 dark:text-white">
+                    {project.title}
+                  </h3>
+
+                  <p className="text-base text-slate-600 dark:text-slate-400 leading-relaxed">
+                    {project.description}
+                  </p>
+
+                  <div className="flex flex-wrap gap-2 pt-1">
+                    {project.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="px-3 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300"
                       >
                         {tag}
                       </span>
-                    );
-                  })}
+                    ))}
+                  </div>
                 </div>
-                
-                <h3 className="text-2xl lg:text-3xl font-black text-slate-900 group-hover:text-emerald-600 transition-colors flex items-center gap-2">
-                  {project.title}
-                  {project.isLiveDomain && <CheckCircle2 size={20} className="text-emerald-600 shrink-0" />}
-                </h3>
-                
-                <p className="text-slate-600 text-base leading-relaxed">
-                  {project.desc}
-                </p>
 
-                <div className="flex gap-3 pt-2">
-                  {project.inDevelopment ? (
-                    <div className="flex-1 flex items-center justify-center gap-2 py-3.5 rounded-2xl bg-amber-50 text-amber-800 font-bold text-sm border border-amber-200 cursor-default">
-                      <Clock size={16} /> Currently Working / Coming Soon
-                    </div>
-                  ) : project.isApp && !project.isLiveApp ? (
-                    <div className="flex-1 flex items-center justify-center gap-2 py-3.5 rounded-2xl bg-slate-100 text-slate-500 font-bold text-sm border border-slate-200 cursor-default">
-                      Mobile App (Coming Soon)
-                    </div>
-                  ) : (
-                    <motion.a 
-                      href={project.url} 
-                      target="_blank" 
-                      rel="noopener noreferrer"
-                      whileHover={{ scale: 1.02 }}
-                      whileTap={{ scale: 0.98 }}
-                      className={`flex-1 flex items-center justify-center gap-2 py-3.5 rounded-2xl font-bold text-sm transition-all shadow-soft ${
-                        project.isLiveDomain || project.isLiveApp
-                          ? "bg-emerald-600 hover:bg-emerald-700 text-white shadow-emerald-600/30 hover:shadow-emerald-600/40"
-                          : "bg-emerald-600 hover:bg-emerald-700 text-white shadow-emerald-600/20"
-                      }`}
-                    >
-                      {project.isLiveDomain ? `Visit ${project.title}` : project.isLiveApp ? "View on Play Store" : "Live Preview"} <ExternalLink size={16} />
-                    </motion.a>
-                  )}
-                  
-                  <motion.a 
-                    href="https://github.com" 
-                    target="_blank" 
+                <div>
+                  <a
+                    href={project.url}
+                    target="_blank"
                     rel="noopener noreferrer"
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
-                    className="p-3.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition-all border border-slate-200"
-                    aria-label="View Code"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-tealbrand-700 hover:bg-tealbrand-800 dark:bg-tealbrand-500 dark:hover:bg-tealbrand-400 text-white dark:text-slate-950 text-sm font-semibold transition-colors"
                   >
-                    <Github size={20} />
-                  </motion.a>
+                    <span>{project.urlLabel}</span>
+                    <ArrowUpRight size={16} />
+                  </a>
                 </div>
               </div>
-            </motion.div>
+            </motion.article>
           ))}
-        </AnimatePresence>
+        </div>
+      </div>
+
+      {/* Other Projects Grid with Filters */}
+      <div className="space-y-8">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div className="space-y-1">
+            <span className="section-eyebrow">
+              <FolderGit2 size={14} /> Archive &amp; Active Builds
+            </span>
+            <h3 className="text-2xl sm:text-3xl font-display font-extrabold text-slate-900 dark:text-white">
+              More Projects
+            </h3>
+          </div>
+
+          <div className="flex flex-wrap gap-2" role="tablist" aria-label="Filter projects">
+            {FILTERS.map((filter) => {
+              const isActive = activeFilter === filter;
+              return (
+                <button
+                  key={filter}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  onClick={() => setActiveFilter(filter)}
+                  className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-colors ${
+                    isActive
+                      ? "bg-tealbrand-700 dark:bg-tealbrand-500 text-white dark:text-slate-950"
+                      : "bg-white dark:bg-[#111820] border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:border-tealbrand-500/50"
+                  }`}
+                >
+                  {filter}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {filteredProjects.map((project, idx) => (
+            <motion.article
+              key={project.id}
+              initial={{ opacity: 0, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.1 }}
+              transition={{ duration: 0.35, delay: idx * 0.03 }}
+              className="surface-card rounded-2xl overflow-hidden flex flex-col justify-between hover:border-tealbrand-500/50 dark:hover:border-tealbrand-400/40 group"
+            >
+              <div>
+                {/* Preview / Placeholder */}
+                <div className="relative h-44 bg-slate-100 dark:bg-[#0D1319] border-b border-slate-200/80 dark:border-slate-800/80 overflow-hidden flex items-center justify-center">
+                  {project.image ? (
+                    <img
+                      src={project.image}
+                      alt={project.title}
+                      loading="lazy"
+                      className={
+                        project.isLogo
+                          ? "h-24 w-24 object-contain transition-transform duration-300 group-hover:scale-105"
+                          : "w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                      }
+                    />
+                  ) : (
+                    <div className="w-full h-full flex flex-col items-center justify-center gap-2 bg-gradient-to-br from-tealbrand-50/70 to-slate-100 dark:from-[#0F1B20] dark:to-[#0B1016] px-4 text-center">
+                      <span className="font-mono text-lg font-bold tracking-wider text-tealbrand-700 dark:text-tealbrand-400">
+                        {project.placeholderCode}
+                      </span>
+                      <span className="text-xs text-slate-500 dark:text-slate-400">
+                        {project.stackLabel}
+                      </span>
+                    </div>
+                  )}
+
+                  {project.badgeLogo && (
+                    <div className="absolute bottom-3 right-3 w-10 h-10 rounded-xl bg-white/95 dark:bg-[#111820]/95 p-1.5 border border-slate-200 dark:border-slate-700 shadow-soft">
+                      <img
+                        src={project.badgeLogo}
+                        alt=""
+                        className="w-full h-full object-contain"
+                      />
+                    </div>
+                  )}
+
+                  <span className="absolute top-3 left-3 px-2.5 py-1 rounded-lg text-[11px] font-mono font-semibold bg-white/90 dark:bg-[#111820]/90 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/80 backdrop-blur-sm">
+                    {project.status}
+                  </span>
+                </div>
+
+                {/* Body */}
+                <div className="p-5 space-y-2.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-tealbrand-700 dark:text-tealbrand-400">
+                      {project.stackLabel}
+                    </span>
+                    {project.filterTypes.includes("Mobile") && (
+                      <Smartphone size={14} className="text-slate-400" aria-hidden="true" />
+                    )}
+                  </div>
+
+                  <h4 className="text-lg font-bold text-slate-900 dark:text-white leading-snug">
+                    {project.title}
+                  </h4>
+
+                  <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                    {project.description}
+                  </p>
+                </div>
+              </div>
+
+              <div className="px-5 pb-5 pt-2">
+                {project.url ? (
+                  <a
+                    href={project.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-tealbrand-700 dark:text-tealbrand-400 hover:underline"
+                  >
+                    <span>Visit Project</span>
+                    <ArrowUpRight size={15} />
+                  </a>
+                ) : (
+                  <span className="text-xs font-mono text-slate-400 dark:text-slate-500">
+                    Link available upon release
+                  </span>
+                )}
+              </div>
+            </motion.article>
+          ))}
+        </div>
       </div>
     </section>
   );
