@@ -106,11 +106,11 @@ export const languagesData = [
 export const skillGroups = [
   {
     category: "Frontend",
-    skills: ["HTML5", "CSS3", "JavaScript", "React", "Bootstrap 5", "Tailwind CSS"],
+    skills: ["HTML5", "CSS3", "JavaScript", "TypeScript", "React", "Next.js", "Bootstrap 5", "Tailwind CSS"],
   },
   {
     category: "Backend",
-    skills: ["Node.js", "Express", "MongoDB"],
+    skills: ["Node.js", "Express", "MongoDB", "SQL", "SQLite"],
   },
   {
     category: "Mobile",
